@@ -1,0 +1,559 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shraddha | COPA Trade Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem;
+    }
+
+    section {
+      padding: 1.8rem 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+      font-size: 0.98rem;
+    }
+
+    /* Hero with Profile Image */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      line-height: 1.18;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: #e0f2fe;
+      font-size: 1.03rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      color: #ffffff;
+    }
+
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 195px;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      background-color: #dbeafe;
+    }
+
+    .profile-caption {
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .skill-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .skill-list li {
+      padding: 0.38rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+
+    .skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      margin-top: 0.85rem;
+      margin-right: 0.35rem;
+    }
+
+    /* Contact Form */
+    form {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .submit-btn:hover {
+      background: #172554;
+    }
+
+    #form-status {
+      font-size: 0.9rem;
+      color: #15803d;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Shraddha<span>.COPA</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">COPA Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section with Image -->
+    <section class="hero">
+      <div>
+        <span class="badge">ITI COPA Trade Portfolio</span>
+        <h1>Hi, I am Shraddha</h1>
+        <p>
+          Computer Operator and Programming Assistant (COPA) trainee focused on HTML/CSS web pages,
+          office documentation, spreadsheet data management, and practical computer fundamentals.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <!-- Apni photo ka naam 'shraddha.jpg' rakhein ya neeche src badal dein -->
+        <img
+          c:\Users\user\Pictures\WhatsApp Image 2026-12-19 at 1.45.02 PM.jpeg
+          alt="Shraddha - COPA Trade Trainee"
+          class="profile-img"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 rx=%22100%22 fill=%22%23dbeafe%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%231e3a8a%22/><path d=%22M38 172c10-32 36-48 62-48s52 16 62 48%22 fill=%22%230284c7%22/></svg>';"
+        />
+        <span class="profile-caption">Shraddha • COPA Trainee</span>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Introduction to my COPA training and goals.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>
+            I am Shraddha, training in the <strong>COPA (Computer Operator and Programming Assistant)</strong> trade.
+            I enjoy building clean layouts with HTML and CSS, organizing records accurately, and handling day-to-day
+            computer operations.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Career Objective</h3>
+          <p>
+            Looking for entry-level opportunities or internships as a junior web assistant, computer operator, or
+            office support trainee where I can grow my technical and workplace skills.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2 class="section-title">COPA Skills</h2>
+      <p class="section-subtitle">Key modules and tools practiced during COPA.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Web & Programming</h3>
+          <ul class="skill-list">
+            <li>HTML5 (Pages, Forms, Tables, Images)</li>
+            <li>CSS3 (Flexbox, Grid, Responsive UI)</li>
+            <li>JavaScript Basics</li>
+            <li>Programming & Logic Fundamentals</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Office Productivity</h3>
+          <ul class="skill-list">
+            <li>MS Word (Documents & Formatting)</li>
+            <li>MS Excel (Formulas & Data Tables)</li>
+            <li>MS PowerPoint (Presentations)</li>
+            <li>Keyboarding & File Organization</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Computer Essentials</h3>
+          <ul class="skill-list">
+            <li>OS & Basic Troubleshooting</li>
+            <li>Internet, Email & Web Browsing</li>
+            <li>Cyber Safety & Data Backup</li>
+            <li>Database / Accounting Basics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section with Visual Banners -->
+    <section id="projects">
+      <h2 class="section-title">Sample Projects</h2>
+      <p class="section-subtitle">Practice projects you can customize with screenshots or your own work.</p>
+      <div class="grid-3">
+        <div class="card">
+          <img
+            src="project-web.jpg"
+            alt="Web Form Project Preview"
+            class="card-thumb"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22 viewBox=%220 0 400 200%22><rect width=%22400%22 height=%22200%22 fill=%22%23eff6ff%22/><rect x=%2230%22 y=%2228%22 width=%22340%22 height=%22144%22 rx=%2210%22 fill=%22%23ffffff%22 stroke=%22%23bfdbfe%22/><rect x=%2252%22 y=%2252%22 width=%22160%22 height=%2214%22 rx=%224%22 fill=%22%231e3a8a%22/><rect x=%2252%22 y=%2280%22 width=%22290%22 height=%2218%22 rx=%224%22 fill=%22%23e2e8f0%22/><rect x=%2252%22 y=%22110%22 width=%22290%22 height=%2218%22 rx=%224%22 fill=%22%23e2e8f0%22/><rect x=%2252%22 y=%22140%22 width=%22100%22 height=%2220%22 rx=%225%22 fill=%22%230284c7%22/></svg>';"
+          />
+          <h3>Student Registration Form</h3>
+          <p>
+            Clean HTML5 and CSS3 form layout with structured fields, labels, and responsive spacing.
+          </p>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+        </div>
+
+        <div class="card">
+          <img
+            src="project-excel.jpg"
+            alt="Spreadsheet Data Sheet Preview"
+            class="card-thumb"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22 viewBox=%220 0 400 200%22><rect width=%22400%22 height=%22200%22 fill=%22%23f0fdf4%22/><rect x=%2230%22 y=%2228%22 width=%22340%22 height=%22144%22 rx=%2210%22 fill=%22%23ffffff%22 stroke=%22%23bbf7d0%22/><rect x=%2250%22 y=%2250%22 width=%22300%22 height=%2224%22 rx=%224%22 fill=%22%2315803d%22/><line x1=%2250%22 y1=%22104%22 x2=%22350%22 y2=%22104%22 stroke=%22%23cbd5e1%22/><line x1=%2250%22 y1=%22134%22 x2=%22350%22 y2=%22134%22 stroke=%22%23cbd5e1%22/><line x1=%22150%22 y1=%2250%22 x2=%22150%22 y2=%22160%22 stroke=%22%23cbd5e1%22/><line x1=%22250%22 y1=%2250%22 x2=%22250%22 y2=%22160%22 stroke=%22%23cbd5e1%22/></svg>';"
+          />
+          <h3>Marks & Expense Sheet</h3>
+          <p>
+            Spreadsheet sheet organized for totals, averages, and clear record tracking.
+          </p>
+          <span class="tag">MS Excel</span>
+          <span class="tag">Data Handling</span>
+        </div>
+
+        <div class="card">
+          <img
+            src="project-profile.jpg"
+            alt="Personal Profile Layout Preview"
+            class="card-thumb"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22 viewBox=%220 0 400 200%22><rect width=%22400%22 height=%22200%22 fill=%22%23fefce8%22/><rect x=%2230%22 y=%2228%22 width=%22340%22 height=%22144%22 rx=%2210%22 fill=%22%23ffffff%22 stroke=%22%23fde68a%22/><circle cx=%2295%22 cy=%22100%22 r=%2232%22 fill=%22%231e3a8a%22/><rect x=%22145%22 y=%2274%22 width=%22180%22 height=%2214%22 rx=%224%22 fill=%22%230f172a%22/><rect x=%22145%22 y=%2298%22 width=%22140%22 height=%2210%22 rx=%224%22 fill=%22%2364748b%22/><rect x=%22145%22 y=%22118%22 width=%2290%22 height=%2220%22 rx=%225%22 fill=%22%230284c7%22/></svg>';"
+          />
+          <h3>Personal Profile Page</h3>
+          <p>
+            Single-page responsive profile showcasing skills, education, and contact section.
+          </p>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-subtitle">Get in touch for internships, entry-level work, or training inquiries.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Direct Details</h3>
+          <ul class="skill-list">
+            <li><strong>Name:</strong> Shraddha</li>
+            <li><strong>Trade:</strong> COPA</li>
+            <li><strong>Email:</strong> shraddha.copa@example.com</li>
+            <li><strong>Location:</strong> Uttar Pradesh, India</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Send a Message</h3>
+          <form id="contact-form">
+            <div>
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+            <p id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Shraddha | COPA Trade Portfolio.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("contact-form");
+    const statusText = document.getElementById("form-status");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      statusText.textContent = "Thank you! Your message has been noted locally.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
